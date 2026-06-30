@@ -1,90 +1,66 @@
-# b003boot C003 Reset Test Bundle test.3 macOS local
+# b003boot C003 Reset Test Bundle test.3 macOS
 
 This bundle checks the rv003usb B003 bootloader, UIAPduino HID monitor user
-firmware, and minichlink USER-to-BOOT reset flow on Windows or macOS.
+firmware, the macOS minichlink USER-to-BOOT reset flow, and the macOS Arduino
+HID monitor tools.
 
-The B003 bootloader from the release below must already be written to the
-device.
+The stable `package_uiap.jp_index.json` is intentionally unchanged. Use the
+separate test index for this bundle:
+
+```text
+https://github.com/lopple/board_manager_files_ch32/releases/download/b003boot-c003-reset-test.3-macos/package_b003boot-c003-reset-test.3_macos_index.json
+```
+
+For branch/raw testing before the release is created, use:
+
+```text
+https://raw.githubusercontent.com/lopple/board_manager_files_ch32/refs/heads/work/mac-b003boot-reset-test/package_b003boot-c003-reset-test.3_macos_raw_index.json
+```
 
 ## What To Test
 
-1. Generate and install the local test core with `boardmanager.json`.
+1. Install `WCH:ch32v@1.0.43-hid-monitor-test.3` from the test package index.
 2. Build and upload `sketches/HIDMonitorEcho/HIDMonitorEcho.ino`.
 3. Confirm the board enumerates as HID monitor user firmware.
-4. Use the forked minichlink test build to reset `1209:C003` USER firmware into
-   the `1209:B003` bootloader.
-5. Use minichlink to boot back to USER.
-6. Optionally upload `sketches/BlinkBuiltin2/BlinkBuiltin2.ino` as a non-USB
-   sanity check.
+4. Confirm `hid-discovery` reports the `1209:C003` HID monitor port.
+5. Use `arduino-cli monitor` and confirm PING/READ/WRITE echo behavior.
+6. Use minichlink to reset `1209:C003` USER firmware into `1209:B003`, write,
+   and boot back to USER.
 
-## macOS Notes
+## Release Assets Referenced By The Index
 
-The macOS minichlink package is a bootstrapper. On first use it clones
-`https://github.com/lopple/ch32fun.git` at `b003boot-c003-reset-test.1`, applies the bundled macOS B003 libusb patch, builds a
-native `minichlink`, caches it in the Arduino tool directory, then forwards all
-arguments to that native binary.
-
-macOS prerequisites:
-
-- Xcode Command Line Tools: `xcode-select --install`
-- Homebrew packages: `brew install libusb pkg-config`
-- Apple Silicon: the bundled WCH GCC archive is x86_64, so Rosetta may be needed
-
-The `arduino-hid-monitor` tool package is a macOS placeholder because this core
-version exposes HID monitor pluggable discovery/monitor recipes on Windows only.
-
-For local Board Manager installs, Arduino CLI accepts a `file://` package index but does not accept `file://` tool archive URLs. Serve this bundle over local HTTP and set `BUNDLE_ROOT_URI`, for example:
-
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-BUNDLE_ROOT_URI=http://127.0.0.1:8765 sh ./tools/make-local-boardmanager.sh
-```
-
-## Releases
-
-Bootloader artifact test release:
-
-https://github.com/lopple/rv003usb/releases/tag/b003-gcc8-asm-stability-test.1
-
-minichlink Windows test release:
-
-https://github.com/lopple/ch32fun/releases/tag/b003boot-c003-reset-test.1
-
-Windows minichlink archive:
+macOS minichlink Arduino tool:
 
 ```text
-https://github.com/lopple/ch32fun/releases/download/b003boot-c003-reset-test.1/minichlink-b003boot-c003-reset-test.1-windows-x86_64.zip
-sha256=23729cd80436242b5e7196a78b8191ed219155a9499ef1fb269987f8c544bebe
+https://github.com/lopple/ch32fun/releases/download/b003boot-c003-reset-test.2/minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz
+size=516366
+sha256=e7527ff9834772ebfb0875a70bf421029d588052fe8f9110a7be720956657539
 ```
 
-Local macOS minichlink bootstrap archive:
+macOS arduino-hid-monitor Arduino tool:
 
 ```text
-tools/minichlink-b003boot-c003-reset-test.1-macos-bootstrap-1.0.0.tar.gz
-sha256=41f47305c18ec85a77ae4baa730a563a71a7370136dce3cea882f506ad8da82a
+https://github.com/lopple/arduino-hid-monitor/releases/download/v0.1.0-macos.1/arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip
+size=26559
+sha256=44ce8366e0f9794fc7417be58ec9d354ea0f79df0d626707cfbf4f1b77704a43
 ```
 
-Core package test tag:
-
-https://github.com/lopple/arduino_core_ch32/releases/tag/1.0.43-hid-monitor-test.3
-
-Core archive metadata used by `boardmanager.template.json`:
+Patched CH32 core archive carried by this board manager release:
 
 ```text
-version=1.0.43-hid-monitor-test.3
-archiveFileName=arduino_core_ch32-1.0.43-hid-monitor-test.3.zip
-size=1455285
-sha256=bc34753842df4049c675164c5bf6d4c4648e70aa2b6e7c86199cbfb05e1006c4
+https://github.com/lopple/board_manager_files_ch32/releases/download/b003boot-c003-reset-test.3-macos/arduino_core_ch32-1.0.43-hid-monitor-test.3-macos.zip
+size=1484692
+sha256=92eab9bf5c2dd63ce02c9610da44d97800d5b2dbdf84f24925f764f2da08bc40
 ```
 
 ## Files
 
-- `sketches/HIDMonitorEcho/HIDMonitorEcho.ino`
-- `sketches/BlinkBuiltin2/BlinkBuiltin2.ino`
-- `boardmanager.template.json`
-- `tools/make-local-boardmanager.ps1`
-- `tools/make-local-boardmanager.sh`
-- `tools/download-minichlink.ps1`
-- `tools/download-minichlink.sh`
-- `test-steps.md`
-- `expected-output.md`
+- `package_b003boot-c003-reset-test.3_macos_index.json`
+- `package_b003boot-c003-reset-test.3_macos_raw_index.json`
+- `test-bundles/b003boot-c003-reset-test.3-macos/boardmanager.template.json`
+- `test-bundles/b003boot-c003-reset-test.3-macos/sketches/HIDMonitorEcho/HIDMonitorEcho.ino`
+- `test-bundles/b003boot-c003-reset-test.3-macos/sketches/BlinkBuiltin2/BlinkBuiltin2.ino`
+- `test-bundles/b003boot-c003-reset-test.3-macos/test-steps.md`
+- `test-bundles/b003boot-c003-reset-test.3-macos/expected-output.md`
+
+

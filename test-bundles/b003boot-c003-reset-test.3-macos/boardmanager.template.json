@@ -14,7 +14,7 @@
           "architecture": "ch32v",
           "version": "1.0.43-hid-monitor-test.3",
           "category": "Contributed",
-          "url": "__BUNDLE_ROOT_URI__/tools/arduino_core_ch32-1.0.43-hid-monitor-test.3-macos.zip",
+          "url": "https://github.com/lopple/board_manager_files_ch32/releases/download/b003boot-c003-reset-test.3-macos/arduino_core_ch32-1.0.43-hid-monitor-test.3-macos.zip",
           "archiveFileName": "arduino_core_ch32-1.0.43-hid-monitor-test.3-macos.zip",
           "checksum": "SHA-256:92eab9bf5c2dd63ce02c9610da44d97800d5b2dbdf84f24925f764f2da08bc40",
           "size": "1484692",
@@ -101,17 +101,17 @@
             },
             {
               "host": "x86_64-apple-darwin",
-              "url": "__BUNDLE_ROOT_URI__/tools/minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003boot-c003-reset-test.2/minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
               "archiveFileName": "minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
-              "checksum": "SHA-256:70008614f67af9d0fcc44d8392ebfc96eaa854cc7a3e0c6f3d2a35d370d85231",
-              "size": "171032"
+              "checksum": "SHA-256:e7527ff9834772ebfb0875a70bf421029d588052fe8f9110a7be720956657539",
+              "size": "516366"
             },
             {
               "host": "arm64-apple-darwin",
-              "url": "__BUNDLE_ROOT_URI__/tools/minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003boot-c003-reset-test.2/minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
               "archiveFileName": "minichlink-b003boot-c003-reset-test.2-macos-universal-arduino-tool.tar.gz",
-              "checksum": "SHA-256:70008614f67af9d0fcc44d8392ebfc96eaa854cc7a3e0c6f3d2a35d370d85231",
-              "size": "171032"
+              "checksum": "SHA-256:e7527ff9834772ebfb0875a70bf421029d588052fe8f9110a7be720956657539",
+              "size": "516366"
             }
           ]
         },
@@ -128,17 +128,17 @@
             },
             {
               "host": "x86_64-apple-darwin",
-              "url": "__BUNDLE_ROOT_URI__/tools/arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.1.0-macos.1/arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
               "archiveFileName": "arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
-              "checksum": "SHA-256:86f24fd11a68f30146b026affd584ebcc35930ea97c9f15f90e9d2f9aecec064",
-              "size": "26571"
+              "checksum": "SHA-256:44ce8366e0f9794fc7417be58ec9d354ea0f79df0d626707cfbf4f1b77704a43",
+              "size": "26559"
             },
             {
               "host": "arm64-apple-darwin",
-              "url": "__BUNDLE_ROOT_URI__/tools/arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.1.0-macos.1/arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
               "archiveFileName": "arduino-hid-monitor-0.1.0-macos.1-macos-universal.zip",
-              "checksum": "SHA-256:86f24fd11a68f30146b026affd584ebcc35930ea97c9f15f90e9d2f9aecec064",
-              "size": "26571"
+              "checksum": "SHA-256:44ce8366e0f9794fc7417be58ec9d354ea0f79df0d626707cfbf4f1b77704a43",
+              "size": "26559"
             }
           ]
         }
@@ -146,3 +146,4 @@
     }
   ]
 }
+

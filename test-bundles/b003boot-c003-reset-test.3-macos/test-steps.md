@@ -1,38 +1,28 @@
 # Test Steps
 
-## 1. Generate And Install The Test Core
-
 The B003 bootloader is assumed to be already written to the device.
 
-Generate `boardmanager.json` first. By default the generated file uses `file://`
-for this bundle directory. Arduino CLI accepts `file://` for the package index,
-but local tool archive URLs must be served over HTTP(S). For local hardware
-tests, start a local HTTP server and set `BUNDLE_ROOT_URI`.
+## 1. Install The Test Core
 
-Windows PowerShell:
+Release package index URL:
 
-```powershell
-python3 -m http.server 8765 --bind 127.0.0.1
-$env:BUNDLE_ROOT_URI = "http://127.0.0.1:8765"
-powershell -ExecutionPolicy Bypass -File .\tools\make-local-boardmanager.ps1
+```text
+https://github.com/lopple/board_manager_files_ch32/releases/download/b003boot-c003-reset-test.3-macos/package_b003boot-c003-reset-test.3_macos_index.json
 ```
 
-macOS:
+Branch/raw package index URL for pre-release validation:
 
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-BUNDLE_ROOT_URI=http://127.0.0.1:8765 sh ./tools/make-local-boardmanager.sh
+```text
+https://raw.githubusercontent.com/lopple/board_manager_files_ch32/refs/heads/work/mac-b003boot-reset-test/package_b003boot-c003-reset-test.3_macos_raw_index.json
 ```
 
-Install the Board Manager package/core version under test using the generated
-local `boardmanager.json`.
-
-Arduino CLI examples:
+Arduino CLI example:
 
 ```sh
+export TEST_INDEX_URL="https://raw.githubusercontent.com/lopple/board_manager_files_ch32/refs/heads/work/mac-b003boot-reset-test/package_b003boot-c003-reset-test.3_macos_raw_index.json"
 arduino-cli version
-arduino-cli core update-index --additional-urls "file://$PWD/boardmanager.json"
-arduino-cli core install WCH:ch32v@1.0.43-hid-monitor-test.3 --additional-urls "file://$PWD/boardmanager.json"
+arduino-cli core update-index --additional-urls "$TEST_INDEX_URL"
+arduino-cli core install WCH:ch32v@1.0.43-hid-monitor-test.3 --additional-urls "$TEST_INDEX_URL"
 arduino-cli core list
 arduino-cli board list
 ```
@@ -40,91 +30,55 @@ arduino-cli board list
 Record the package index URL and confirm the installed core version is
 `1.0.43-hid-monitor-test.3` before running hardware tests.
 
-## 2. Download minichlink
-
-Windows, from this directory:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\download-minichlink.ps1
-```
-
-This creates:
-
-```text
-.\tools\minichlink-b003boot-c003-reset-test.1-windows-x86_64\bin\minichlink.exe
-```
-
-macOS, from this directory:
+## 2. Compile HIDMonitorEcho
 
 ```sh
-sh ./tools/download-minichlink.sh
+arduino-cli compile --fqbn WCH:ch32v:CH32V00x_EVT sketches/HIDMonitorEcho
 ```
-
-This creates:
-
-```text
-./tools/minichlink-b003boot-c003-reset-test.1-macos-bootstrap/bin/minichlink
-```
-
-On first execution the macOS bootstrapper builds and caches the native
-`minichlink` from `https://github.com/lopple/ch32fun.git` at
-`b003boot-c003-reset-test.1`.
 
 ## 3. Upload HIDMonitorEcho
 
-Open `sketches/HIDMonitorEcho/HIDMonitorEcho.ino` in Arduino IDE, or compile and
-upload it with Arduino CLI using the board/package under test.
-
-After upload, unplug and replug the board USB if the OS keeps stale HID state.
-
-## 4. Confirm USER-to-BOOT Reset
-
-Windows:
-
-```powershell
-.\tools\minichlink-b003boot-c003-reset-test.1-windows-x86_64\bin\minichlink.exe -C b003boot -i
-```
-
-macOS:
+Use the discovered HID monitor port. A placeholder `hid://macos/...` port is
+also accepted by the upload recipe because minichlink performs discovery.
 
 ```sh
-./tools/minichlink-b003boot-c003-reset-test.1-macos-bootstrap/bin/minichlink -C b003boot -i
+arduino-cli upload -p hid://macos/placeholder --fqbn WCH:ch32v:CH32V00x_EVT sketches/HIDMonitorEcho
 ```
 
 Expected important lines:
 
 ```text
-minichlink version - b003boot-c003-reset-test.1
-VID:0x1209, PID:0xb003
-Trying to reboot 1209:c003 into bootloader
-Sent magic packet
-Detected CH32V003
-HID buffer: 1152 bytes
-Read protection: disabled
-```
-
-## 5. Boot Back To USER
-
-Windows:
-
-```powershell
-.\tools\minichlink-b003boot-c003-reset-test.1-windows-x86_64\bin\minichlink.exe -C b003boot -b
-```
-
-macOS:
-
-```sh
-./tools/minichlink-b003boot-c003-reset-test.1-macos-bootstrap/bin/minichlink -C b003boot -b
-```
-
-Expected important lines:
-
-```text
+Writing image
+Image written.
 Booting
-Detected CH32V003
 ```
 
-After this, the HID monitor USER firmware should enumerate again as `1209:C003`.
+## 4. Confirm USER Firmware Discovery
+
+```sh
+arduino-cli board list
+```
+
+Expected important fields:
+
+```text
+Protocol hid-monitor
+Board Name CH32V00x
+FQBN WCH:ch32v:CH32V00x_EVT
+```
+
+## 5. Confirm Monitor PING/READ/WRITE
+
+```sh
+printf 'abc\n' | arduino-cli monitor -p hid://macos/placeholder --fqbn WCH:ch32v:CH32V00x_EVT
+```
+
+Expected important output:
+
+```text
+RV003USB HID monitor echo ready.
+abc
+```
 
 ## 6. Optional Non-USB Sketch
 
@@ -135,3 +89,5 @@ Note: `BlinkBuiltin2` has no USB HID reset path. After uploading it,
 USER-to-BOOT reset through minichlink from `1209:C003` is no longer available.
 Use a hardware programmer, another BOOT entry method, or re-upload
 `HIDMonitorEcho` before repeating the USER-to-BOOT reset test.
+
+
