@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bin_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+tool_dir="$(cd "$bin_dir/.." && pwd)"
+cache_dir="$tool_dir/.uiap-minichlink"
+source_dir="$cache_dir/ch32fun"
+native_bin="$cache_dir/bin/minichlink"
+ch32fun_repo="${UIAP_CH32FUN_REPO:-https://github.com/lopple/ch32fun.git}"
+ch32fun_ref="${UIAP_CH32FUN_REF:-b003boot-c003-reset-test.1}"
+
+log() {
+  printf 'uiap minichlink bootstrap: %s\n' "$*" >&2
+}
+
+die() {
+  log "error: $*"
+  exit 1
+}
+
+have() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+require_command() {
+  have "$1" || die "$1 is required"
+}
+
+add_pkg_config_path() {
+  prefix=$1
+  pc_dir="$prefix/lib/pkgconfig"
+  if [ -d "$pc_dir" ]; then
+    case ":${PKG_CONFIG_PATH:-}:" in
+      *":$pc_dir:"*) ;;
+      *) export PKG_CONFIG_PATH="$pc_dir${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" ;;
+    esac
+  fi
+}
+
+ensure_macos() {
+  [ "$(uname -s)" = "Darwin" ] || die "this tool archive is for macOS only"
+}
+
+ensure_compiler() {
+  if xcrun -find cc >/dev/null 2>&1; then
+    return 0
+  fi
+
+  log "Xcode Command Line Tools are required."
+  log "Run this once, then upload again:"
+  log "  xcode-select --install"
+  exit 1
+}
+
+ensure_homebrew_paths() {
+  case ":$PATH:" in
+    *":/opt/homebrew/bin:"*) ;;
+    *) export PATH="/opt/homebrew/bin:$PATH" ;;
+  esac
+  case ":$PATH:" in
+    *":/usr/local/bin:"*) ;;
+    *) export PATH="/usr/local/bin:$PATH" ;;
+  esac
+
+  add_pkg_config_path /opt/homebrew
+  add_pkg_config_path /usr/local
+  if have brew; then
+    brew_prefix="$(brew --prefix)"
+    add_pkg_config_path "$brew_prefix"
+  fi
+}
+
+ensure_libusb() {
+  ensure_homebrew_paths
+  require_command pkg-config
+  if ! pkg-config --exists libusb-1.0 >/dev/null 2>&1; then
+    die "libusb was not found. Install it with: brew install libusb pkg-config"
+  fi
+}
+
+apply_local_patches() {
+  patch_file="$tool_dir/patches/ch32fun-b003-macos-libusb.patch"
+  if [ -f "$patch_file" ]; then
+    log "Applying local ch32fun patch: $(basename "$patch_file")"
+    git -C "$source_dir" apply --check "$patch_file"
+    git -C "$source_dir" apply "$patch_file"
+  fi
+}
+
+checkout_ch32fun() {
+  mkdir -p "$cache_dir"
+
+  if [ -d "$source_dir/.git" ]; then
+    log "Updating ch32fun source from $ch32fun_repo ($ch32fun_ref)..."
+    git -C "$source_dir" fetch --depth 1 origin "$ch32fun_ref"
+  else
+    log "Cloning ch32fun source from $ch32fun_repo..."
+    git clone --no-checkout --depth 1 "$ch32fun_repo" "$source_dir"
+    git -C "$source_dir" fetch --depth 1 origin "$ch32fun_ref"
+  fi
+
+  git -C "$source_dir" checkout -f FETCH_HEAD
+  apply_local_patches
+}
+
+build_minichlink() {
+  log "Building native minichlink..."
+  make -C "$source_dir/minichlink" clean
+  make -C "$source_dir/minichlink" VERSION="$ch32fun_ref"
+  mkdir -p "$(dirname "$native_bin")"
+  cp "$source_dir/minichlink/minichlink" "$native_bin"
+  chmod +x "$native_bin"
+}
+
+ensure_native_minichlink() {
+  if [ -x "$native_bin" ]; then
+    return 0
+  fi
+
+  ensure_compiler
+  require_command git
+  require_command make
+  ensure_libusb
+  checkout_ch32fun
+  build_minichlink
+}
+
+ensure_macos
+ensure_native_minichlink
+exec "$native_bin" "$@"
