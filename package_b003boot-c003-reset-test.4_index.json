@@ -1,0 +1,106 @@
+{
+  "packages": [
+    {
+      "name": "WCH",
+      "websiteURL": "https://www.wch.cn/",
+      "maintainer": "WCH",
+      "email": "tech@wch.cn",
+      "help": {
+        "online": "https://www.wch.cn/"
+      },
+      "platforms": [
+        {
+          "name": "CH32 MCU EVT Boards HID Monitor Windows Test",
+          "architecture": "ch32v",
+          "version": "1.0.43-hid-monitor-test.3",
+          "category": "Contributed",
+          "url": "https://github.com/lopple/arduino_core_ch32/archive/refs/tags/1.0.43-hid-monitor-test.3.zip",
+          "archiveFileName": "arduino_core_ch32-1.0.43-hid-monitor-test.3.zip",
+          "checksum": "SHA-256:bc34753842df4049c675164c5bf6d4c4648e70aa2b6e7c86199cbfb05e1006c4",
+          "size": "1455285",
+          "boards": [
+            {
+              "name": "CH32V00x"
+            },
+            {
+              "name": "CH32VM00X"
+            },
+            {
+              "name": "CH32X035"
+            },
+            {
+              "name": "CH32V10x"
+            },
+            {
+              "name": "CH32V20x"
+            },
+            {
+              "name": "CH32V30x"
+            },
+            {
+              "name": "CH32L10x"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "WCH",
+              "name": "riscv-none-embed-gcc",
+              "version": "8.2.0"
+            },
+            {
+              "packager": "WCH",
+              "name": "minichlink-2982dfd",
+              "version": "1.0.0"
+            },
+            {
+              "packager": "WCH",
+              "name": "arduino-hid-monitor",
+              "version": "0.1.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "riscv-none-embed-gcc",
+          "version": "8.2.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://codeload.github.com/openwch/risc-none-embed-gcc/zip/refs/tags/8.2.0",
+              "archiveFileName": "risc-none-embed-gcc-8.2.0.zip",
+              "checksum": "SHA-256:43DF880A1908C873A8B6AB115568C6BEAEEC41DDADEB5202703B6AA9FDE50626",
+              "size": "267710516"
+            }
+          ]
+        },
+        {
+          "name": "minichlink-2982dfd",
+          "version": "1.0.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003boot-c003-interface-test.1/minichlink-b003boot-c003-interface-test.1-windows-x86_64.zip",
+              "archiveFileName": "minichlink-b003boot-c003-interface-test.1-windows-x86_64.zip",
+              "checksum": "SHA-256:068DE10B3B72035931A2B833301E68FD2480AF05FA21D8DD7FEB55289B629945",
+              "size": "197044"
+            }
+          ]
+        },
+        {
+          "name": "arduino-hid-monitor",
+          "version": "0.1.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.1.0/arduino-hid-monitor-0.1.0-windows-amd64-arduino-tool.zip",
+              "archiveFileName": "arduino-hid-monitor-0.1.0-windows-amd64-arduino-tool.zip",
+              "checksum": "SHA-256:7e2515deae7797f376788066136c08cfc9d1cff9ada1cf802d128cf067507fbf",
+              "size": "16601911"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
