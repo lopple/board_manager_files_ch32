@@ -1,0 +1,169 @@
+{
+  "packages": [
+    {
+      "name": "WCH",
+      "websiteURL": "https://www.wch.cn/",
+      "maintainer": "WCH",
+      "email": "tech@wch.cn",
+      "help": {
+        "online": "https://www.wch.cn/"
+      },
+      "platforms": [
+        {
+          "name": "CH32 MCU EVT Boards HID Monitor Cross-Arch Test",
+          "architecture": "ch32v",
+          "version": "1.0.43-hid-monitor-test.8",
+          "category": "Contributed",
+          "url": "https://github.com/lopple/arduino_core_ch32/archive/refs/tags/1.0.43-hid-monitor-test.8.zip",
+          "archiveFileName": "arduino_core_ch32-1.0.43-hid-monitor-test.8.zip",
+          "checksum": "SHA-256:d94648c4b1f81e5cf551b9e0c314aa557a9ff5a2b3bc3e8fe1fbae4a96cb6ec7",
+          "size": "1455279",
+          "boards": [
+            {
+              "name": "CH32V00x"
+            },
+            {
+              "name": "CH32VM00X"
+            },
+            {
+              "name": "CH32X035"
+            },
+            {
+              "name": "CH32V10x"
+            },
+            {
+              "name": "CH32V20x"
+            },
+            {
+              "name": "CH32V30x"
+            },
+            {
+              "name": "CH32L10x"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "WCH",
+              "name": "riscv-none-embed-gcc",
+              "version": "8.2.0-4.5"
+            },
+            {
+              "packager": "WCH",
+              "name": "minichlink-2982dfd",
+              "version": "1.0.0-b003fast-minichlink-rc.1"
+            },
+            {
+              "packager": "WCH",
+              "name": "arduino-hid-monitor",
+              "version": "0.2.0-c.1"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "riscv-none-embed-gcc",
+          "version": "8.2.0-4.5",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/lopple/riscv-binutils-gdb-ch32/releases/download/xw-gcc8-8.2.0-4.5-pre.1/riscv-none-embed-gcc8-xw-windows-x64.zip",
+              "archiveFileName": "riscv-none-embed-gcc8-xw-windows-x64.zip",
+              "checksum": "SHA-256:d3613224b813ae6c81f1012cad172b42aba98f46c65a415d079c9294fc5a998f",
+              "size": "309203327"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/lopple/riscv-binutils-gdb-ch32/releases/download/xw-gcc8-8.2.0-4.5-pre.1/riscv-none-embed-gcc8-xw-linux-x64.tgz",
+              "archiveFileName": "riscv-none-embed-gcc8-xw-linux-x64.tgz",
+              "checksum": "SHA-256:c31fa52e02527bbe47a662b1a1b453c4cdf07a412338b4d2dd1b3f6586e4f112",
+              "size": "264705678"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/lopple/riscv-binutils-gdb-ch32/releases/download/xw-gcc8-8.2.0-4.5-pre.1/riscv-none-embed-gcc8-xw-darwin-x64.tgz",
+              "archiveFileName": "riscv-none-embed-gcc8-xw-darwin-x64.tgz",
+              "checksum": "SHA-256:a35824bcb7e87099a26542a744d6351ccc7f074d1a3007c94edee56ca567a3b5",
+              "size": "216857898"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/lopple/riscv-binutils-gdb-ch32/releases/download/xw-gcc8-8.2.0-4.5-pre.1/riscv-none-embed-gcc8-xw-apple-arm64.tgz",
+              "archiveFileName": "riscv-none-embed-gcc8-xw-apple-arm64.tgz",
+              "checksum": "SHA-256:0a06bbe212eb76b5040c35affa0975096de8a41552a9c3092b64ed48364edc22",
+              "size": "186785813"
+            }
+          ]
+        },
+        {
+          "name": "minichlink-2982dfd",
+          "version": "1.0.0-b003fast-minichlink-rc.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003fast-minichlink-rc.1/minichlink-windows-x86_64-b003fast-minichlink-rc.1.zip",
+              "archiveFileName": "minichlink-windows-x86_64-b003fast-minichlink-rc.1.zip",
+              "checksum": "SHA-256:cdad6ace3351287376f1f4f0557dc36cf69819005a4a113e2585befc44923f6d",
+              "size": "184428"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003fast-minichlink-rc.1/minichlink-linux-x86_64-b003fast-minichlink-rc.1.tar.gz",
+              "archiveFileName": "minichlink-linux-x86_64-b003fast-minichlink-rc.1.tar.gz",
+              "checksum": "SHA-256:eca04731541a8c3f8e3680bcc46c3d2af41d65afb3e784c07e488983680f7ae7",
+              "size": "547586"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003fast-minichlink-rc.1/minichlink-macos-x86_64-b003fast-minichlink-rc.1.tar.gz",
+              "archiveFileName": "minichlink-macos-x86_64-b003fast-minichlink-rc.1.tar.gz",
+              "checksum": "SHA-256:8dea75b5d0d9f722a9a88fa6434f4a530e1b88809975d5d32ca2cdd9d299d662",
+              "size": "261606"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/lopple/ch32fun/releases/download/b003fast-minichlink-rc.1/minichlink-macos-arm64-b003fast-minichlink-rc.1.tar.gz",
+              "archiveFileName": "minichlink-macos-arm64-b003fast-minichlink-rc.1.tar.gz",
+              "checksum": "SHA-256:91df05682223ef61d332174d1e9806173239c7ac07eae97cf747d097544130f7",
+              "size": "276664"
+            }
+          ]
+        },
+        {
+          "name": "arduino-hid-monitor",
+          "version": "0.2.0-c.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.2.0-c.1/arduino-hid-monitor-0.2.0-c.1-windows-amd64.zip",
+              "archiveFileName": "arduino-hid-monitor-0.2.0-c.1-windows-amd64.zip",
+              "checksum": "SHA-256:c29ddbed14e20f1ebd6370c22e2bded77ccdb94ff11e6e50d6ac7f6633293b5b",
+              "size": "35737"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.2.0-c.1/arduino-hid-monitor-0.2.0-c.1-linux-amd64.tar.gz",
+              "archiveFileName": "arduino-hid-monitor-0.2.0-c.1-linux-amd64.tar.gz",
+              "checksum": "SHA-256:9cfcbfb7fa03342d2cd0afa8aec26f98fc75020e3cd14d9fc912fc81c907de64",
+              "size": "27260"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.2.0-c.1/arduino-hid-monitor-0.2.0-c.1-macos-universal.zip",
+              "archiveFileName": "arduino-hid-monitor-0.2.0-c.1-macos-universal.zip",
+              "checksum": "SHA-256:f8d286e6f633515bc77d488364fcb062ac6c7ba93c6f79bb40189c5dc7bc7d3a",
+              "size": "39742"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/lopple/arduino-hid-monitor/releases/download/v0.2.0-c.1/arduino-hid-monitor-0.2.0-c.1-macos-universal.zip",
+              "archiveFileName": "arduino-hid-monitor-0.2.0-c.1-macos-universal.zip",
+              "checksum": "SHA-256:f8d286e6f633515bc77d488364fcb062ac6c7ba93c6f79bb40189c5dc7bc7d3a",
+              "size": "39742"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
